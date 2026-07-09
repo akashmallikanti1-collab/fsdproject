@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dealer Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="dealer-header">
+        <button onclick="window.location.href='index.html'">← Home</button>
+        <h1>Showroom Control: <span id="showroom-name">Gachibowli</span></h1>
+        <button onclick="localStorage.clear(); window.location.href='index.html'">Logout</button>
+    </header>
+
+    <div class="dealer-grid">
+        <div class="inventory-card">
+            <h3>Live Inventory</h3>
+            <table>
+                <tr><th>Model</th><th>Stock</th><th>Action</th></tr>
+                <tr><td>Nexon.ev</td><td>5</td><td><button onclick="sold()">Mark Sold</button></td></tr>
+                <tr><td>Thar</td><td>2</td><td><button onclick="sold()">Mark Sold</button></td></tr>
+            </table>
+        </div>
+        
+        <div class="booking-card">
+            <h3>Test Drive Requests</h3>
+            <p>1. Akash - Nexon.ev (10:00 AM)</p>
+            <p>2. Suresh - Thar (02:30 PM)</p>
+            <button onclick="alert('Request Approved')">Approve All</button>
+        </div>
+    </div>
+</body>
+</html>

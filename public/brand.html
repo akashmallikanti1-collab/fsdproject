@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Brand HQ - Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-body">
+    <header class="admin-header">
+        <button onclick="window.location.href='index.html'">← Site Home</button>
+        <h1>Regional Strategic Dashboard</h1>
+        <button onclick="localStorage.clear(); window.location.href='index.html'" class="btn-logout">Logout</button>
+    </header>
+
+    <main class="admin-main">
+        <section class="chart-container">
+            <h3>Sales Distribution (Hyderabad)</h3>
+            <canvas id="salesChart"></canvas>
+        </section>
+
+        <section class="profit-ledger">
+            <h3>Consolidated Profit/Loss</h3>
+            <div class="stat-box">Total Margin: <span id="profit-val">₹42,50,000</span></div>
+            <button onclick="alert('Exporting PDF...')">Download Monthly Report</button>
+        </section>
+    </main>
+
+    <script>
+        const ctx = document.getElementById('salesChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Gachibowli', 'Jubilee Hills', 'Banjara Hills'],
+                datasets: [{ label: 'Units Sold', data: [120, 85, 40], backgroundColor: '#007bff' }]
+            }
+        });
+    </script>
+</body>
+</html>
